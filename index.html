@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nickson N.F Zebua | Cybersecurity Portfolio</title>
+    
+    <!-- Import Font: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Variabel Warna & Estetika --- */
+        :root {
+            --navy-deep: #0a192f;
+            --navy-card: #112240;
+            --white: #ffffff;
+            --slate: #8892b0;
+            --text-dark: #1f2937;
+            --text-grey: #4b5563;
+            --accent: #64ffda;
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* --- Dasar Reset --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { 
+            scroll-behavior: smooth; 
+            scroll-padding-top: 100px; 
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--white);
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 25px; position: relative; }
+
+        /* --- CLI Button Style --- */
+        .cli-btn {
+            display: inline-block;
+            background: transparent;
+            color: var(--navy-deep);
+            border: 2px solid var(--navy-deep);
+            padding: 16px 32px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 30px;
+        }
+        .cli-btn::before { content: ">_ "; }
+        .cli-btn:hover { 
+            background: var(--navy-deep); 
+            color: var(--white); 
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(10, 25, 47, 0.1);
+        }
+        .cli-btn-white { color: var(--white); border-color: var(--white); }
+        .cli-btn-white:hover { background: var(--white); color: var(--navy-deep); }
+
+        /* --- Scroll Reveal Animation --- */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.9s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- Parallax Background --- */
+        .parallax-bg {
+            position: absolute;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10rem;
+            font-weight: 900;
+            color: rgba(10, 25, 47, 0.03);
+            pointer-events: none;
+            z-index: -1;
+            white-space: nowrap;
+        }
+
+        /* --- Header Section --- */
+        header {
+            min-height: 100vh;
+            background-color: var(--navy-deep);
+            color: var(--white);
+            display: flex;
+            align-items: center; 
+            justify-content: center; 
+            position: relative;
+            overflow: hidden;
+            text-align: left;
+        }
+        .hero-major { font-size: 0.9rem; letter-spacing: 4px; color: var(--accent); margin-bottom: 20px; display: block; }
+        .hero-name { font-size: clamp(45px, 9vw, 90px); font-weight: 800; line-height: 1; margin-bottom: 20px; }
+        .hero-title { font-size: clamp(18px, 3vw, 30px); font-weight: 400; color: var(--slate); max-width: 800px; }
+
+        /* --- Global Section Styling --- */
+        section { 
+            padding: 140px 0; 
+            background-color: var(--white); 
+            position: relative; 
+        }
+        .section-heading { 
+            font-size: 2.5rem; 
+            font-weight: 800; 
+            margin-bottom: 60px; 
+            color: var(--navy-deep); 
+            display: flex; 
+            align-items: center; 
+        }
+        .section-heading::after { 
+            content: ""; 
+            height: 2px; 
+            flex-grow: 1; 
+            background: #e5e7eb; 
+            margin-left: 25px; 
+        }
+
+        /* --- Experience Cards --- */
+        .grid-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
+        .card-link { text-decoration: none; color: inherit; display: block; }
+        .card-navy {
+            background-color: var(--navy-deep);
+            color: var(--white);
+            padding: 50px 40px;
+            border-radius: 12px;
+            transition: var(--transition);
+            border: 1px solid transparent;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card-navy:hover { transform: translateY(-12px); border: 1px solid var(--accent); box-shadow: 0 20px 40px rgba(10, 25, 47, 0.2); }
+        .card-navy h3 { margin-bottom: 20px; font-size: 1.6rem; color: var(--accent); font-family: 'JetBrains Mono', monospace; }
+        .click-hint { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent); margin-top: 30px; letter-spacing: 1px; }
+
+        /* --- Technical Arsenal --- */
+        .sub-section { 
+            margin-top: 60px; 
+            padding: 60px 50px; 
+            border-radius: 16px; 
+            background: #f8fafc; 
+            border: 1px solid #e2e8f0; 
+        }
+        .sub-section h3 { 
+            font-family: 'JetBrains Mono', monospace; 
+            margin-bottom: 40px; 
+            color: var(--navy-deep); 
+            font-size: 1.6rem; 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+        }
+        
+        .spec-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; margin-bottom: 60px; }
+        .spec-item { 
+            background: var(--navy-deep); 
+            padding: 30px; 
+            border-radius: 8px; 
+            border-bottom: 5px solid var(--accent); 
+            transition: 0.3s; 
+        }
+        .spec-item h4 { font-size: 1.1rem; color: var(--accent); margin-bottom: 15px; font-family: 'JetBrains Mono', monospace; }
+        .spec-item p { font-size: 0.95rem; color: var(--slate); line-height: 1.7; }
+
+        /* Tools Tags with Icons */
+        .tools-container { border-top: 1px solid #cbd5e1; padding-top: 40px; }
+        .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; }
+        
+        .tool-tag {
+            background: #ffffff;
+            padding: 12px 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--navy-deep);
+            border: 2px solid var(--navy-deep);
+            transition: 0.3s;
+            font-weight: 600;
+            width: 100%;
+            box-sizing: border-box;
+     }
+
+        .tool-tag img { width: 20px; height: 20px; flex-shrink: 0; } 
+
+        .tool-tag:hover { 
+            background: var(--navy-deep); 
+            color: var(--white); 
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .tool-tag:hover img { filter: brightness(0) invert(1); }
+
+        /* --- Contact Section --- */
+        #contact { 
+            background-color: var(--white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: 80vh; 
+            padding: 100px 0;
+        }
+        .contact-box { 
+            max-width: 800px; 
+            padding: 0 20px;
+        }
+        .contact-box h2 { font-size: clamp(35px, 7vw, 60px); font-weight: 800; color: var(--navy-deep); margin-bottom: 25px; }
+        .contact-box p { color: var(--text-grey); font-size: 1.2rem; margin-bottom: 40px; line-height: 1.6; }
+
+        /* --- Footer --- */
+        footer { background-color: var(--navy-deep); color: var(--slate); padding: 50px 0; text-align: center; font-size: 0.9rem; border-top: 1px solid rgba(100, 255, 218, 0.1); }
+        #scroll-progress { position: fixed; top: 0; left: 0; width: 0%; height: 5px; background: var(--accent); z-index: 10000; transition: width 0.1s; }
+
+        @media (max-width: 768px) { 
+            .parallax-bg { display: none; } 
+            section { padding: 80px 0; }
+            .sub-section { padding: 30px 20px; }
+            .tools-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .tool-tag {
+                padding: 10px 8px; 
+                font-size: 0.75rem; 
+                gap: 8px;
+        }
+        .tool-tag img { width: 16px; height: 16px; } 
+
+
+    @media (max-width: 360px) {
+            .tools-grid { 
+                grid-template-columns: 1fr; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress"></div>
+
+    <!-- Header Section -->
+    <header>
+        <div class="parallax-bg" style="top: 15%; right: -5%;" id="p-text-1">SEC_OPS</div>
+        <div class="container">
+            <span class="hero-major reveal">NICKSON N.F ZEBUA | INFORMATIKA</span>
+            <h1 class="hero-name reveal">Nickson</h1>
+            <h2 class="hero-title reveal">Satu Langkah Lebih Maju menuju Keamanan Digital di masa depan.</h2>
+            <a href="#about" class="cli-btn cli-btn-white reveal">baca_profil</a>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="parallax-bg" style="left: -5%; top: 30%; color: rgba(0,0,0,0.02);" id="p-text-2">ABOUT</div>
+        <div class="container reveal">
+            <h2 class="section-heading">Tentang Saya</h2>
+            <div style="font-size: 1.15rem; color: var(--text-grey); text-align: justify; max-width: 900px;">
+                <p>Halo, perkenalkan nama saya <b>Nickson Zebua</b>, Mahasiswa Universitas Atma jaya Yogyakarta</b>, saya dari Fakultas Teknologi Industri, Program studi Informatika. Sebagai mahasiswa Infromatika, saya memiliki minat dan konsentrasi di bidang Cybersecurity.</p>
+                <br>
+                <p>Ketertarikan saya dibidang Cybersecurity dimulai dari saya yang gemar mengeksplorasi tools keamanan dan mengasah logika <i>Problem solving</i> yang dimana saya berfokus memahami cara kerja 'Attacker' untuk membangun pertahanan yang lebih tangguh dan adaptif. Saat ini saya sedang fokus mengembangkan pemahaman mendalam tentang keamanan jaringan, etika peretasan (ethical hacking), dan perlindungan data.</p>
+                <br>
+                <p>Saya <b>juga</b> sedang menikmati proses belajar mandiri melalui berbagai platform praktikum dan mulai membangun fondasi di bidang <b>Penetration Testing</b> dan <b>Cybersecurity Analyst</b>. Saya adalah pembelajar cepat yang aktif mengeksplorasi tools keamanan terbaru untuk menghadapi tantangan keamanan digital di masa depan.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+      <section id="experience">
+        <div class="container">
+            <h2 class="section-heading reveal">Pengalaman</h2>
+            <div class="grid-layout">
+                <a href="#tools-cyber" class="card-link reveal">
+                    <div class="card-navy">
+                        <h3>Junior Pentester of Cybersecurity</h3>
+                        <p>Melakukan identifikasi kerentanan pada sistem dan jaringan melalui simulasi serangan legal, serta menganalisis kelemahan infrastruktur untuk memberikan solusi keamanan yang proaktif.</p>
+                        <span class="click-hint">EKSPLORASI SPESIALISASI & TOOLS ></span>
+                    </div>
+                </a>
+                <a href="#tools-ai" class="card-link reveal" style="transition-delay: 0.1s;">
+                    <div class="card-navy">
+                        <h3>Junior of AI Engineer</h3>
+                        <p>Integrasi algoritma pembelajaran mesin dan pemrosesan data cerdas untuk optimasi sistem teknologi yang efisien dan adaptif melalui pendekatan analitik.</p>
+                        <span class="click-hint">EKSPLORASI TOOLS AI ></span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Arsenal Section -->
+    <section id="arsenal">
+        <div class="container">
+            <h2 class="section-heading reveal">Technical Arsenal</h2>
+            
+            <!-- Cybersecurity Section -->
+            <div id="tools-cyber" class="sub-section reveal">
+                <h3>[#] Spesialisasi Teknis</h3>
+                <div class="spec-list">
+                    <div class="spec-item">
+                        <h4>Web App Pentesting</h4>
+                        <p>Analisis kerentanan pada aplikasi web berbasis standar OWASP Top 10.</p>
+                    </div>
+                    <div class="spec-item">
+                        <h4>Network Auditing</h4>
+                        <p>Pemindaian infrastruktur jaringan dan identifikasi protokol yang tidak aman.</p>
+                    </div>
+                    <div class="spec-item">
+                        <h4>Vuln Assessment</h4>
+                        <p>Penilaian sistematis terhadap celah keamanan pada aset digital organisasi.</p>
+                    </div>
+                    <div class="spec-item">
+                        <h4>OSINT & Recon</h4>
+                        <p>Teknik pengumpulan data publik untuk pemetaan attack surface secara mendalam.</p>
+                    </div>
+                </div>
+
+                <div class="tools-container">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 25px; opacity: 0.8;">[#] Cybersecurity Tools</h3>
+                    <div class="tools-grid">
+                        <div class="tool-tag"><img src="https://cdn.simpleicons.org/kalilinux" alt="Kali"> Kali Linux</div>
+                        <div class="tool-tag"><img src="https://cdn.simpleicons.org/nmap" alt="Nmap"> Nmap</div>
+                        <div class="tool-tag"><img src="https://cdn.simpleicons.org/burpsuite" alt="Burp"> Burp Suite</div>
+                        <div class="tool-tag"><img src="https://cdn.simpleicons.org/metasploit" alt="Metasploit"> Metasploit</div>
+                        <div class="tool-tag"><img src="https://cdn.simpleicons.org/wireshark" alt="Wireshark"> Wireshark</div>
+                        <div class="tool-tag"><img src="https://cdn.simpleicons.org/owasp" alt="OWASP"> OWASP ZAP</div>
+                        <div class="tool-tag"><img src="https://cdn.simpleicons.org/linux" alt="John"> JohnRipper</div>
+                        <div class="tool-tag"><img src="https://cdn.simpleicons.org/python" alt="Python"> Python</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Section -->
+            <div id="tools-ai" class="sub-section reveal">
+                <h3>[#] AI & Data Tools</h3>
+                <div class="tools-grid">
+                    <div class="tool-tag"><img src="https://cdn.simpleicons.org/python" alt="Python"> Python</div>
+                    <div class="tool-tag"><img src="https://cdn.simpleicons.org/tensorflow" alt="Tensorflow"> TensorFlow</div>
+                    <div class="tool-tag"><img src="https://cdn.simpleicons.org/pytorch" alt="PyTorch"> PyTorch</div>
+                    <div class="tool-tag"><img src="https://cdn.simpleicons.org/scikitlearn" alt="Scikit"> Scikit-Learn</div>
+                    <div class="tool-tag"><img src="https://cdn.simpleicons.org/pandas" alt="Pandas"> Pandas</div>
+                    <div class="tool-tag"><img src="https://cdn.simpleicons.org/jupyter" alt="Jupyter"> Jupyter</div>
+                    <div class="tool-tag"><img src="https://cdn.simpleicons.org/opencv" alt="OpenCV"> OpenCV</div>
+                    <div class="tool-tag"><img src="https://cdn.simpleicons.org/numpy" alt="NumPy"> NumPy</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section (Centered Perfectly) -->
+    <section id="contact">
+        <div class="container">
+            <div class="contact-box reveal">
+                <h2>Mari Terhubung</h2>
+                <p>Terbuka untuk kolaborasi proyek, diskusi keamanan siber, atau peluang profesional lainnya di masa depan.</p>
+                <a href="https://instagram.com/nickson_zebz" target="_blank" class="cli-btn">Instagram (@nickson_zebz)</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2026 Nickson N.F Zebua. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function reveal() {
+            const reveals = document.querySelectorAll(".reveal");
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 120) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", () => {
+            reveal();
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            document.getElementById("scroll-progress").style.width = (winScroll / height) * 100 + "%";
+            const p1 = document.getElementById("p-text-1");
+            const p2 = document.getElementById("p-text-2");
+            if (p1) p1.style.transform = `translateY(${window.scrollY * 0.3}px)`;
+            if (p2) p2.style.transform = `translateY(${window.scrollY * -0.1}px)`;
+        });
+        window.addEventListener("DOMContentLoaded", reveal);
+    </script>
+</body>
+</html>
